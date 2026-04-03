@@ -12,6 +12,7 @@ Portable BMAD runtime for cross-org collaboration.
 | `bmb/` | BMAD Builder Module — agents, workflows |
 | `tea/` | Test Engineering & Architecture module |
 | `cis/` | Creative & Innovation Strategy module |
+| `scripts/` | Workspace setup and utility scripts |
 
 ## Usage
 
@@ -39,7 +40,7 @@ External collaborators who do not need the full `docs` nexus:
 ### Setup
 
 1. Clone this repository into your workspace directory.
-2. Use the `eco` CLI to generate the multi-root workspace configuration: `eco workspace setup`.
+2. Run the workspace setup script to generate the multi-root workspace configuration: `./bmad/scripts/eco-workspace-setup.sh`.
 3. Open the generated workspace file in your IDE.
 4. BMAD agents resolve runtime files from this root directly.
 

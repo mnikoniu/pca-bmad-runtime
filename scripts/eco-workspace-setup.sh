@@ -16,9 +16,9 @@ Generates a VS Code / Windsurf multi-root workspace file.
 
 Options:
   --root DIR          Workspace root directory (default: $DEFAULT_WORKSPACE_ROOT)
-  --bmad DIR          Path to pca-bmad-runtime (default: <root>/pca-bmad-runtime)
+  --bmad DIR          Path to bmad runtime repo (default: <root>/bmad)
   --docs DIR          Path to docs nexus (default: <root>/docs). Omit with --no-docs.
-  --collab NAME       Name of a docs-collab-<project> repo to include (repeatable)
+  --collab NAME       Name of a project under docs-collab/ to include (repeatable)
   --no-docs           Exclude the docs nexus (for external collaborators)
   --output FILE       Output workspace file path (default: <root>/pca-collab.code-workspace)
   -h, --help          Show this help
@@ -47,13 +47,14 @@ while [[ $# -gt 0 ]]; do
 done
 
 # Resolve defaults
-BMAD_DIR="${BMAD_DIR:-$WORKSPACE_ROOT/pca-bmad-runtime}"
+BMAD_DIR="${BMAD_DIR:-$WORKSPACE_ROOT/bmad}"
 DOCS_DIR="${DOCS_DIR:-$WORKSPACE_ROOT/docs}"
 OUTPUT="${OUTPUT:-$WORKSPACE_ROOT/pca-collab.code-workspace}"
 
 # Auto-detect collab repos if none specified
-if [[ ${#COLLAB_NAMES[@]} -eq 0 ]]; then
-  for dir in "$WORKSPACE_ROOT"/docs-collab-*; do
+COLLAB_BASE="$WORKSPACE_ROOT/docs-collab"
+if [[ ${#COLLAB_NAMES[@]} -eq 0 && -d "$COLLAB_BASE" ]]; then
+  for dir in "$COLLAB_BASE"/*/; do
     if [[ -d "$dir" ]]; then
       name="$(basename "$dir")"
       COLLAB_NAMES+=("$name")
@@ -63,7 +64,7 @@ fi
 
 # Validate directories exist
 if [[ ! -d "$BMAD_DIR" ]]; then
-  echo "Error: pca-bmad-runtime not found at $BMAD_DIR"
+  echo "Error: bmad runtime not found at $BMAD_DIR"
   exit 1
 fi
 
@@ -73,7 +74,7 @@ if [[ "$INCLUDE_DOCS" == true && ! -d "$DOCS_DIR" ]]; then
 fi
 
 if [[ ${#COLLAB_NAMES[@]} -eq 0 ]]; then
-  echo "Warning: no docs-collab-* repos found in $WORKSPACE_ROOT"
+  echo "Warning: no projects found in $COLLAB_BASE"
 fi
 
 # Build the workspace JSON
@@ -91,10 +92,10 @@ fi
 
 # collab repos
 for collab in "${COLLAB_NAMES[@]}"; do
-  collab_path="$WORKSPACE_ROOT/$collab"
+  collab_path="$COLLAB_BASE/$collab"
   if [[ -d "$collab_path" ]]; then
     FOLDERS+=",
-    { \"name\": \"$collab\", \"path\": \"$collab_path\" }"
+    { \"name\": \"docs-collab/$collab\", \"path\": \"$collab_path\" }"
   else
     echo "Warning: $collab_path not found, skipping"
   fi
@@ -118,9 +119,9 @@ if [[ "$INCLUDE_DOCS" == true ]]; then
   echo "  - docs: $DOCS_DIR"
 fi
 for collab in "${COLLAB_NAMES[@]}"; do
-  collab_path="$WORKSPACE_ROOT/$collab"
+  collab_path="$COLLAB_BASE/$collab"
   if [[ -d "$collab_path" ]]; then
-    echo "  - $collab: $collab_path"
+    echo "  - docs-collab/$collab: $collab_path"
   fi
 done
 echo ""
