@@ -1,0 +1,227 @@
+<workflow>
+  <critical>The workflow execution engine is governed by:
+    {project-root}/_bmad/core/tasks/workflow.xml</critical>
+  <critical>You MUST have already loaded and processed: {installed_path}/workflow.yaml</critical>
+  <critical>Communicate all responses in {communication_language} and generate all documents in
+    {document_output_language}</critical>
+
+  <critical>This is an ORCHESTRATOR workflow that chains 5 sub-workflows into a single pipeline.
+    Each sub-workflow is invoked via invoke-workflow and runs its own full instructions.</critical>
+  <critical>Variable {{story_key}} discovered in Phase 1 MUST be forwarded to all subsequent phases.</critical>
+
+  <!-- ================================================================== -->
+  <!-- PHASE 0: PREFLIGHT — Identify next story from sprint status        -->
+  <!-- ================================================================== -->
+  <step n="0" goal="Preflight: identify next backlog story">
+    <critical>Read sprint-status.yaml to find the next story to implement</critical>
+
+    <action>Load the FULL file: {{sprint_status}}</action>
+    <action>Read ALL lines from beginning to end — do not skip any content</action>
+    <action>Parse the development_status section completely</action>
+
+    <action>Find the FIRST story (reading top to bottom) where:
+      - Key matches pattern: number-number-name (e.g., "1-2-user-auth")
+      - NOT an epic key (epic-X) or retrospective (epic-X-retrospective)
+      - NOT sprint-0 or 0-X prefixed keys
+      - Status value equals "backlog"
+    </action>
+
+    <check if="no backlog story found">
+      <output>All stories are created or in progress. Nothing to do.
+
+        **Options:**
+        1. Run `sprint-planning` to refresh story tracking
+        2. Run `correct-course` to add more stories
+        3. Check if current sprint is complete and run `retrospective`
+      </output>
+      <action>HALT</action>
+    </check>
+
+    <action>Extract from found story key (e.g., "1-2-dimension-file-parser"):
+      - epic_num: first number before dash (e.g., "1")
+      - story_num: second number after first dash (e.g., "2")
+      - story_title: remainder after second dash (e.g., "dimension-file-parser")
+    </action>
+    <action>Set {{story_key}} from the full key (e.g., "1-2-dimension-file-parser-and-sample-data")</action>
+    <action>Set {{story_id}} = "{{epic_num}}.{{story_num}}"</action>
+    <action>Set {{story_file}} = "{{story_dir}}/{{story_key}}.md"</action>
+
+    <output>
+      **Story Pipeline**
+
+      | Field | Value |
+      |-------|-------|
+      | Story | {{story_id}}: {{story_title}} |
+      | Key | {{story_key}} |
+      | Epic | {{epic_num}} |
+
+      **Pipeline phases:**
+      1. Create Story (SM) — produce story file, mark ready-for-dev
+      2. ATDD (TEA) — generate failing acceptance tests
+      3. Dev Story (Dev) — implement against tests
+      4. Automate (TEA) — expand test automation coverage
+      5. Test Review (TEA) — review test quality
+
+      Enter **y** to run all phases, **#** to start from a specific phase (1-5), or **q** to quit.
+    </output>
+    <ask>Proceed? [y / 1-5 / q]</ask>
+
+    <check if="user chooses 'q'">
+      <action>HALT — No work needed</action>
+    </check>
+
+    <check if="user provides a phase number">
+      <action>Set {{start_phase}} to the user-provided number</action>
+      <action>GOTO step matching that phase number</action>
+    </check>
+
+    <action>Set {{start_phase}} = 1</action>
+  </step>
+
+  <!-- ================================================================== -->
+  <!-- PHASE 1: CREATE STORY (SM agent)                                   -->
+  <!-- ================================================================== -->
+  <step n="1" goal="Phase 1: Create story file">
+    <critical>Invoke the create-story workflow to produce the story file and mark ready-for-dev</critical>
+
+    <output>
+      **Phase 1/5: Create Story** — {{story_id}}
+    </output>
+
+    <invoke-workflow path="{project-root}/_bmad/bmm/workflows/4-implementation/create-story">
+      <param>story_path: {{story_key}}</param>
+      <param>sprint_status: {{sprint_status}}</param>
+    </invoke-workflow>
+
+    <action>Verify {{story_file}} now exists on disk</action>
+    <check if="story file does not exist">
+      <output>Story file was not created. Pipeline cannot continue.</output>
+      <action>HALT</action>
+    </check>
+
+    <output>Phase 1 complete — story file created at {{story_file}}</output>
+  </step>
+
+  <!-- ================================================================== -->
+  <!-- PHASE 2: ATDD (TEA agent)                                          -->
+  <!-- ================================================================== -->
+  <step n="2" goal="Phase 2: Generate failing acceptance tests">
+    <critical>Invoke the testarch-atdd workflow to generate failing tests from the story</critical>
+
+    <output>
+      **Phase 2/5: ATDD** — generating failing acceptance tests for {{story_id}}
+    </output>
+
+    <invoke-workflow path="{project-root}/_bmad/tea/workflows/testarch/atdd">
+      <param>story_file: {{story_file}}</param>
+      <param>story_id: {{story_id}}</param>
+    </invoke-workflow>
+
+    <output>Phase 2 complete — failing acceptance tests generated</output>
+
+    <!-- CHECKPOINT: Planning phases done, coding phase next -->
+    <check if="NOT #yolo mode">
+      <output>
+        **Checkpoint: Planning phases complete.**
+        Phases 1-2 (story + tests) are done. Phase 3 (dev-story) is the heavy implementation phase.
+
+        Continue into implementation? [y] continue, [s] stop here (resume later with /dev-story)
+      </output>
+      <ask>Continue? [y/s]</ask>
+
+      <check if="user chooses 's'">
+        <output>Pipeline paused after Phase 2. Resume implementation with:
+          - `/bmad-bmm-dev-story` for Phase 3
+          - `/bmad-tea-testarch-automate` for Phase 4
+          - `/bmad-tea-testarch-test-review` for Phase 5
+
+          Or re-run `/bmad-bmm-story-pipeline` and enter phase **3** to resume.
+        </output>
+        <action>HALT</action>
+      </check>
+    </check>
+  </step>
+
+  <!-- ================================================================== -->
+  <!-- PHASE 3: DEV STORY (Dev agent)                                     -->
+  <!-- ================================================================== -->
+  <step n="3" goal="Phase 3: Implement the story">
+    <critical>Invoke the dev-story workflow to implement the story against the failing tests</critical>
+
+    <output>
+      **Phase 3/5: Dev Story** — implementing {{story_id}}
+    </output>
+
+    <invoke-workflow path="{project-root}/_bmad/bmm/workflows/4-implementation/dev-story">
+      <param>story_file: {{story_file}}</param>
+      <param>sprint_status: {{sprint_status}}</param>
+    </invoke-workflow>
+
+    <output>Phase 3 complete — story implemented</output>
+  </step>
+
+  <!-- ================================================================== -->
+  <!-- PHASE 4: AUTOMATE (TEA agent)                                      -->
+  <!-- ================================================================== -->
+  <step n="4" goal="Phase 4: Expand test automation coverage">
+    <critical>Invoke testarch-automate to expand test coverage after implementation</critical>
+
+    <output>
+      **Phase 4/5: Test Automation** — expanding coverage for {{story_id}}
+    </output>
+
+    <invoke-workflow path="{project-root}/_bmad/tea/workflows/testarch/automate">
+      <param>story_file: {{story_file}}</param>
+      <param>story_id: {{story_id}}</param>
+      <param>coverage_target: critical-paths</param>
+    </invoke-workflow>
+
+    <output>Phase 4 complete — test automation expanded</output>
+  </step>
+
+  <!-- ================================================================== -->
+  <!-- PHASE 5: TEST REVIEW (TEA agent)                                   -->
+  <!-- ================================================================== -->
+  <step n="5" goal="Phase 5: Review test quality">
+    <critical>Invoke testarch-test-review to review test quality for the implemented story</critical>
+
+    <output>
+      **Phase 5/5: Test Review** — reviewing test quality for {{story_id}}
+    </output>
+
+    <invoke-workflow path="{project-root}/_bmad/tea/workflows/testarch/test-review">
+      <param>story_file: {{story_file}}</param>
+      <param>story_id: {{story_id}}</param>
+      <param>review_scope: single</param>
+    </invoke-workflow>
+
+    <output>Phase 5 complete — test review finished</output>
+  </step>
+
+  <!-- ================================================================== -->
+  <!-- PHASE 6: FINALIZE — Update sprint status                           -->
+  <!-- ================================================================== -->
+  <step n="6" goal="Finalize: update sprint status and report">
+    <action>Load {{sprint_status}} and update {{story_key}} status to "review"</action>
+    <action>Save file, preserving ALL comments and structure including STATUS DEFINITIONS</action>
+
+    <output>
+      **Story Ready for Code Review: {{story_id}}: {{story_title}}**
+
+      | Phase | Status |
+      |-------|--------|
+      | 1. Create Story | Done |
+      | 2. ATDD | Done |
+      | 3. Dev Story | Done |
+      | 4. Automate | Done |
+      | 5. Test Review | Done |
+
+      **Story status:** review
+
+      **Next steps:**
+      1. Run `/bmad-bmm-code-review` for adversarial code review (recommended in fresh context)
+      2. Run `/bmad-bmm-story-pipeline` again to process the next backlog story
+    </output>
+  </step>
+
+</workflow>

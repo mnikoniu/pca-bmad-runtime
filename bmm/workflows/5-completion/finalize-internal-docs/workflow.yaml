@@ -1,0 +1,33 @@
+name: finalize-internal-docs
+description: Archive project artifacts into polished internal documentation
+version: 1.0.0
+phase: completion
+agent: tech-writer
+
+trigger:
+  menu_item: "FI"
+  description: "Finalize Internal Docs - Archive project to docs/internal/"
+
+inputs:
+  required:
+    - project_path: "Path to project directory (auto-detected from project-context.md)"
+  optional:
+    - service_name: "Service name for docs/internal/{domain}/{service}/"
+    - domain: "Service domain (e.g., core-backend, collectors, identity)"
+
+outputs:
+  - "{project-root}/docs/internal/{domain}/{service_name}/design.md"
+
+instructions: "./instructions.md"
+
+steps:
+  - id: discover-project
+    description: "Find project-context.md and load project artifacts"
+  - id: analyze-artifacts
+    description: "Read PRD, architecture, and implementation notes"
+  - id: determine-placement
+    description: "Identify target location in docs/internal/"
+  - id: generate-design-doc
+    description: "Create polished design.md from project artifacts"
+  - id: update-references
+    description: "Update any cross-references and service registry"

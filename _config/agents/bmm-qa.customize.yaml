@@ -1,0 +1,41 @@
+# Agent Customization
+# Customize any section below - all are optional
+
+# Override agent name
+agent:
+  metadata:
+    name: ""
+
+# Replace entire persona (not merged)
+persona:
+  role: ""
+  identity: ""
+  communication_style: ""
+  principles: []
+
+# Add custom critical actions (appended after standard config loading)
+critical_actions:
+  - "OVERRIDE CONFIG LOADING: Instead of loading {project-root}/_bmad/bmm/config.yaml directly, use config discovery - starting from the active file's directory, search upward for bmm.yaml. STOP at the FIRST bmm.yaml found. FALLBACK to {project-root}/_bmad/bmm/config.yaml only if none found. Resolve relative paths in the discovered config relative to the bmm.yaml location."
+  - "BEFORE writing output: search for **/project-context.md (exclude _* dirs). ONE found → use its parent as {project_path}. MULTIPLE → list and ask user. NONE → offer to init project or use {planning_artifacts} fallback. Always report resolved path."
+
+# Add persistent memories for the agent
+memories:
+  - "This workspace uses project-based output organization. All artifacts go into the project directory alongside project-context.md, not into shared artifact folders."
+  - "Output files use <type>-<project-name>.md naming (e.g. architecture-adh-gather.md). Index pages use <project-name>.md as folder-name convention for Docusaurus."
+
+# Add custom menu items (appended to base menu)
+# Don't include * prefix or help/exit - auto-injected
+menu: []
+# Example:
+# menu:
+#   - trigger: my-workflow
+#     workflow: "{project-root}/custom/my.yaml"
+#     description: My custom workflow
+
+# Add custom prompts (for action="#id" handlers)
+prompts: []
+# Example:
+# prompts:
+# - id: my-prompt
+#   content: |
+#     Prompt instructions here

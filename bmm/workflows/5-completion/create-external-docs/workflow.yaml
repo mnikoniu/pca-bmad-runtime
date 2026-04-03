@@ -1,0 +1,33 @@
+name: create-external-docs
+description: Generate customer-facing documentation from project requirements
+version: 1.0.0
+phase: completion
+agent: tech-writer
+
+trigger:
+  menu_item: "FE"
+  description: "Finalize External Docs - Create customer docs from PRD"
+
+inputs:
+  required:
+    - project_path: "Path to project directory (auto-detected from project-context.md)"
+  optional:
+    - feature_domain: "Feature domain (e.g., monitoring, analysis, reports)"
+    - feature_name: "Feature name for docs/external/features/{domain}/{feature}/"
+
+outputs:
+  - "{project-root}/docs/external/docs/guides/{feature_domain}/{feature_name}.md"
+
+instructions: "./instructions.md"
+
+steps:
+  - id: discover-project
+    description: "Find project-context.md and load project artifacts"
+  - id: extract-user-facing
+    description: "Extract user-facing features from PRD"
+  - id: determine-placement
+    description: "Identify target location in docs/external/"
+  - id: generate-feature-doc
+    description: "Create customer-facing documentation"
+  - id: add-to-sidebar
+    description: "Update sidebar configuration if needed"

@@ -1,0 +1,31 @@
+name: init-project
+description: "Initialize a new BMAD project with Beads integration from the project scaffold template"
+author: "BMad"
+
+# Critical variables from config
+config_source: "{project-root}/_bmad/bmm/config.yaml"
+output_folder: "{config_source}:output_folder"
+user_name: "{config_source}:user_name"
+communication_language: "{config_source}:communication_language"
+document_output_language: "{config_source}:document_output_language"
+date: system-generated
+
+# Workflow components
+installed_path: "{project-root}/_bmad/bmm/workflows/4-implementation/init-project"
+instructions: "{installed_path}/instructions.md"
+
+# Project scaffold template
+template_path: "{project-root}/projects/_templates/project-scaffold"
+
+# Variables (elicited during workflow)
+variables:
+  project_name: ""        # e.g., "PCA Health"
+  project_id: ""          # e.g., "pca-health" (kebab-case)
+  project_description: "" # Brief description
+  project_state: ""       # "active" or "backlog"
+  operator_cec: ""        # Auto-detected from git config user.email
+  
+# Output location
+project_dir: "{output_folder}/{project_id}"
+
+standalone: true

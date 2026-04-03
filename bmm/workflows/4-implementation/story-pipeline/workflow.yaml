@@ -1,0 +1,52 @@
+name: story-pipeline
+description: "Grouped story pipeline: reads sprint-status.yaml, picks the next backlog story, and runs create-story → atdd → dev-story → automate → test-review so the story is ready for code review."
+author: "BMad"
+
+# Critical variables from config
+config_source: "{project-root}/_bmad/bmm/config.yaml"
+tea_config_source: "{project-root}/_bmad/tea/config.yaml"
+user_name: "{config_source}:user_name"
+communication_language: "{config_source}:communication_language"
+document_output_language: "{config_source}:document_output_language"
+date: system-generated
+
+# Use dynamic project resolution
+planning_artifacts: "{project_path}"
+implementation_artifacts: "{project_path}/stories"
+output_folder: "{implementation_artifacts}"
+story_dir: "{implementation_artifacts}"
+
+# Workflow components
+installed_path: "{project-root}/_bmad/bmm/workflows/4-implementation/story-pipeline"
+instructions: "{installed_path}/instructions.xml"
+template: false
+
+# Variables and inputs
+variables:
+  sprint_status: "{project_path}/sprint-status.yaml"
+  epics_file: "{project_path}/epics.md"
+
+# Sub-workflow paths (resolved at runtime)
+sub_workflows:
+  create_story: "{project-root}/_bmad/bmm/workflows/4-implementation/create-story"
+  atdd: "{project-root}/_bmad/tea/workflows/testarch/atdd"
+  dev_story: "{project-root}/_bmad/bmm/workflows/4-implementation/dev-story"
+  automate: "{project-root}/_bmad/tea/workflows/testarch/automate"
+  test_review: "{project-root}/_bmad/tea/workflows/testarch/test-review"
+
+# Project context
+project_context: "**/project-context.md"
+
+# No output file — this is an orchestrator workflow
+standalone: true
+
+execution_hints:
+  interactive: false
+  autonomous: true
+  iterative: false
+
+tags:
+  - implementation
+  - pipeline
+  - orchestrator
+  - autopilot

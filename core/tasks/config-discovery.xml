@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  BMM Config Discovery
+  Convention-based project configuration loading
+  
+  Usage: Include this in agent activation step 2 instead of hardcoded config path
+-->
+<config-discovery>
+  <description>
+    Discovers and loads the nearest bmm.yaml configuration file using convention-based lookup.
+    Searches from the active file's directory upward until bmm.yaml is found.
+  </description>
+  
+  <discovery-algorithm>
+    <step n="1">Identify the active file path from IDE context (the file user is working on)</step>
+    <step n="2">Starting from the active file's directory, search upward for bmm.yaml</step>
+    <step n="3">Check each directory in order:
+      - {active-file-dir}/bmm.yaml
+      - {active-file-dir}/../bmm.yaml
+      - Continue upward until {project-root} is reached
+    </step>
+    <step n="4">If bmm.yaml found in projects/* folder: Load it as project config</step>
+    <step n="5">If no bmm.yaml found: Fall back to {project-root}/_bmad/bmm/config.yaml</step>
+    <step n="6">Store ALL config fields as session variables</step>
+  </discovery-algorithm>
+  
+  <fallback-behavior>
+    If no project-specific bmm.yaml is found and no fallback config exists:
+    - Use sensible defaults
+    - Warn user: "No bmm.yaml found. Using defaults. Create projects/{name}/bmm.yaml for project-specific config."
+  </fallback-behavior>
+  
+  <config-fields>
+    Required fields to extract and store:
+    - {project_name} - Name of the active project
+    - {user_name} - User's display name
+    - {communication_language} - Language for agent communication
+    - {planning_artifacts} - Path for planning outputs
+    - {implementation_artifacts} - Path for implementation outputs
+    - {project_knowledge} - Path to project documentation
+    - {output_folder} - General output folder
+  </config-fields>
+  
+  <path-resolution>
+    When bmm.yaml uses relative paths (e.g., ./artifacts/planning):
+    - Resolve relative to the bmm.yaml file's location
+    - Convert to absolute paths for use in workflows
+  </path-resolution>
+</config-discovery>
