@@ -3,9 +3,9 @@ name: 'step-01-validate-prerequisites'
 description: 'Validate required documents exist and extract all requirements for epic and story creation'
 
 # Path Definitions
-workflow_path: '{project-root}/_bmad/bmm/workflows/3-solutioning/create-epics-and-stories'
+workflow_path: '{bmad-root}/bmm/workflows/3-solutioning/create-epics-and-stories'
 
-# Output Path Resolution (see {project-root}/_bmad/bmm/data/project-path-resolution.md)
+# Output Path Resolution (see {bmad-root}/bmm/data/project-path-resolution.md)
 # 1. If project-context.md found → use its directory
 # 2. Fallback → {planning_artifacts}/epics.md
 outputFile: '{project_path}/epics.md'
@@ -18,8 +18,8 @@ workflowFile: '{workflow_path}/workflow.md'
 epicsTemplate: '{workflow_path}/templates/epics-template.md'
 
 # Task References
-advancedElicitationTask: '{project-root}/_bmad/core/workflows/advanced-elicitation/workflow.xml'
-partyModeWorkflow: '{project-root}/_bmad/core/workflows/party-mode/workflow.md'
+advancedElicitationTask: '{bmad-root}/core/workflows/advanced-elicitation/workflow.xml'
+partyModeWorkflow: '{bmad-root}/core/workflows/party-mode/workflow.md'
 ---
 
 # Step 1: Validate Prerequisites and Extract Requirements

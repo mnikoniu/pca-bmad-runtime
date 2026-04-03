@@ -15,7 +15,7 @@ persona:
 
 # Add custom critical actions (appended after standard config loading)
 critical_actions:
-  - "OVERRIDE CONFIG LOADING: Instead of loading {project-root}/_bmad/bmm/config.yaml directly, use config discovery - starting from the active file's directory, search upward for bmm.yaml. STOP at the FIRST bmm.yaml found. FALLBACK to {project-root}/_bmad/bmm/config.yaml only if none found. Resolve relative paths in the discovered config relative to the bmm.yaml location."
+  - "OVERRIDE CONFIG LOADING: Instead of loading {bmad-root}/bmm/config.yaml directly, use config discovery - starting from the active file's directory, search upward for bmm.yaml. STOP at the FIRST bmm.yaml found. FALLBACK to {bmad-root}/bmm/config.yaml only if none found. Resolve relative paths in the discovered config relative to the bmm.yaml location."
   - "BEFORE writing output: search for **/project-context.md (exclude _* dirs). ONE found → use its parent as {project_path}. MULTIPLE → list and ask user. NONE → offer to init project or use {planning_artifacts} fallback. Always report resolved path."
 
 # Add persistent memories for the agent
@@ -27,10 +27,10 @@ memories:
 # Don't include * prefix or help/exit - auto-injected
 menu:
   - trigger: finalize-internal
-    workflow: "{project-root}/_bmad/bmm/workflows/5-completion/finalize-internal-docs/workflow.yaml"
+    workflow: "{bmad-root}/bmm/workflows/5-completion/finalize-internal-docs/workflow.yaml"
     description: "[FI] Finalize Internal Docs - Archive project to docs/internal/"
   - trigger: finalize-external
-    workflow: "{project-root}/_bmad/bmm/workflows/5-completion/create-external-docs/workflow.yaml"
+    workflow: "{bmad-root}/bmm/workflows/5-completion/create-external-docs/workflow.yaml"
     description: "[FE] Finalize External Docs - Create customer docs from PRD"
 
 # Add custom prompts (for action="#id" handlers)

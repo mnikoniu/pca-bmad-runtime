@@ -3,8 +3,8 @@ description: "Grouped story pipeline: reads sprint-status.yaml, picks the next b
 author: "BMad"
 
 # Critical variables from config
-config_source: "{project-root}/_bmad/bmm/config.yaml"
-tea_config_source: "{project-root}/_bmad/tea/config.yaml"
+config_source: "{bmad-root}/bmm/config.yaml"
+tea_config_source: "{bmad-root}/tea/config.yaml"
 user_name: "{config_source}:user_name"
 communication_language: "{config_source}:communication_language"
 document_output_language: "{config_source}:document_output_language"
@@ -17,7 +17,7 @@ output_folder: "{implementation_artifacts}"
 story_dir: "{implementation_artifacts}"
 
 # Workflow components
-installed_path: "{project-root}/_bmad/bmm/workflows/4-implementation/story-pipeline"
+installed_path: "{bmad-root}/bmm/workflows/4-implementation/story-pipeline"
 instructions: "{installed_path}/instructions.xml"
 template: false
 
@@ -28,11 +28,11 @@ variables:
 
 # Sub-workflow paths (resolved at runtime)
 sub_workflows:
-  create_story: "{project-root}/_bmad/bmm/workflows/4-implementation/create-story"
-  atdd: "{project-root}/_bmad/tea/workflows/testarch/atdd"
-  dev_story: "{project-root}/_bmad/bmm/workflows/4-implementation/dev-story"
-  automate: "{project-root}/_bmad/tea/workflows/testarch/automate"
-  test_review: "{project-root}/_bmad/tea/workflows/testarch/test-review"
+  create_story: "{bmad-root}/bmm/workflows/4-implementation/create-story"
+  atdd: "{bmad-root}/tea/workflows/testarch/atdd"
+  dev_story: "{bmad-root}/bmm/workflows/4-implementation/dev-story"
+  automate: "{bmad-root}/tea/workflows/testarch/automate"
+  test_review: "{bmad-root}/tea/workflows/testarch/test-review"
 
 # Project context
 project_context: "**/project-context.md"

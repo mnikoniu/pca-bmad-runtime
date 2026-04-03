@@ -8,8 +8,8 @@ outputFile: '{planning_artifacts}/prd.md'
 purposeFile: '../data/prd-purpose.md'
 
 # Task References
-advancedElicitationTask: '{project-root}/_bmad/core/workflows/advanced-elicitation/workflow.xml'
-partyModeWorkflow: '{project-root}/_bmad/core/workflows/party-mode/workflow.md'
+advancedElicitationTask: '{bmad-root}/core/workflows/advanced-elicitation/workflow.xml'
+partyModeWorkflow: '{bmad-root}/core/workflows/party-mode/workflow.md'
 ---
 
 # Step 11: Document Polish

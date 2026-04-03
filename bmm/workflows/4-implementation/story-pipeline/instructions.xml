@@ -1,6 +1,6 @@
 <workflow>
   <critical>The workflow execution engine is governed by:
-    {project-root}/_bmad/core/tasks/workflow.xml</critical>
+    {bmad-root}/core/tasks/workflow.xml</critical>
   <critical>You MUST have already loaded and processed: {installed_path}/workflow.yaml</critical>
   <critical>Communicate all responses in {communication_language} and generate all documents in
     {document_output_language}</critical>
@@ -88,7 +88,7 @@
       **Phase 1/5: Create Story** — {{story_id}}
     </output>
 
-    <invoke-workflow path="{project-root}/_bmad/bmm/workflows/4-implementation/create-story">
+    <invoke-workflow path="{bmad-root}/bmm/workflows/4-implementation/create-story">
       <param>story_path: {{story_key}}</param>
       <param>sprint_status: {{sprint_status}}</param>
     </invoke-workflow>
@@ -112,7 +112,7 @@
       **Phase 2/5: ATDD** — generating failing acceptance tests for {{story_id}}
     </output>
 
-    <invoke-workflow path="{project-root}/_bmad/tea/workflows/testarch/atdd">
+    <invoke-workflow path="{bmad-root}/tea/workflows/testarch/atdd">
       <param>story_file: {{story_file}}</param>
       <param>story_id: {{story_id}}</param>
     </invoke-workflow>
@@ -152,7 +152,7 @@
       **Phase 3/5: Dev Story** — implementing {{story_id}}
     </output>
 
-    <invoke-workflow path="{project-root}/_bmad/bmm/workflows/4-implementation/dev-story">
+    <invoke-workflow path="{bmad-root}/bmm/workflows/4-implementation/dev-story">
       <param>story_file: {{story_file}}</param>
       <param>sprint_status: {{sprint_status}}</param>
     </invoke-workflow>
@@ -170,7 +170,7 @@
       **Phase 4/5: Test Automation** — expanding coverage for {{story_id}}
     </output>
 
-    <invoke-workflow path="{project-root}/_bmad/tea/workflows/testarch/automate">
+    <invoke-workflow path="{bmad-root}/tea/workflows/testarch/automate">
       <param>story_file: {{story_file}}</param>
       <param>story_id: {{story_id}}</param>
       <param>coverage_target: critical-paths</param>
@@ -189,7 +189,7 @@
       **Phase 5/5: Test Review** — reviewing test quality for {{story_id}}
     </output>
 
-    <invoke-workflow path="{project-root}/_bmad/tea/workflows/testarch/test-review">
+    <invoke-workflow path="{bmad-root}/tea/workflows/testarch/test-review">
       <param>story_file: {{story_file}}</param>
       <param>story_id: {{story_id}}</param>
       <param>review_scope: single</param>

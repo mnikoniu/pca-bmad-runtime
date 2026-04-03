@@ -34,7 +34,7 @@ This uses **micro-file architecture** for disciplined execution:
 
 ### Configuration Loading
 
-Load config from `{project-root}/_bmad/bmm/config.yaml` and resolve:
+Load config from `{bmad-root}/bmm/config.yaml` and resolve:
 
 - `project_name`, `output_folder`, `user_name`
 - `communication_language`, `document_output_language`, `user_skill_level`
@@ -43,7 +43,7 @@ Load config from `{project-root}/_bmad/bmm/config.yaml` and resolve:
 
 ### Paths
 
-- `installed_path` = `{project-root}/_bmad/bmm/workflows/init-project`
+- `installed_path` = `{bmad-root}/bmm/workflows/init-project`
 - `template_path` = `{project-root}/projects/_templates/project-scaffold`
 - `output_base` = `{output_folder}`
 

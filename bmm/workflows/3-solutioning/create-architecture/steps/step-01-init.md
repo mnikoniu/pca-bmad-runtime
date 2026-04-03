@@ -2,7 +2,7 @@
 
 ## Output Path Resolution
 
-See `{project-root}/_bmad/bmm/data/project-path-resolution.md` for details.
+See `{bmad-root}/bmm/data/project-path-resolution.md` for details.
 - **Project-based**: `{project_path}/architecture.md`
 - **Fallback**: `{planning_artifacts}/architecture-{project_name}.md`
 

@@ -20,7 +20,7 @@
       - Continue upward until {project-root} is reached
     </step>
     <step n="4">If bmm.yaml found in projects/* folder: Load it as project config</step>
-    <step n="5">If no bmm.yaml found: Fall back to {project-root}/_bmad/bmm/config.yaml</step>
+    <step n="5">If no bmm.yaml found: Fall back to {bmad-root}/bmm/config.yaml</step>
     <step n="6">Store ALL config fields as session variables</step>
   </discovery-algorithm>
   

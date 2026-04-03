@@ -8,8 +8,8 @@ personaProperties: ../data/persona-properties.md
 principlesCrafting: ../data/principles-crafting.md
 communicationPresets: ../data/communication-presets.csv
 
-advancedElicitationTask: '{project-root}/_bmad/core/workflows/advanced-elicitation/workflow.xml'
-partyModeWorkflow: '{project-root}/_bmad/core/workflows/party-mode/workflow.md'
+advancedElicitationTask: '{bmad-root}/core/workflows/advanced-elicitation/workflow.xml'
+partyModeWorkflow: '{bmad-root}/core/workflows/party-mode/workflow.md'
 ---
 
 # Edit Step 5: Persona

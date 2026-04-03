@@ -3,7 +3,7 @@ description: "Initialize a new BMAD project with Beads integration from the proj
 author: "BMad"
 
 # Critical variables from config
-config_source: "{project-root}/_bmad/bmm/config.yaml"
+config_source: "{bmad-root}/bmm/config.yaml"
 output_folder: "{config_source}:output_folder"
 user_name: "{config_source}:user_name"
 communication_language: "{config_source}:communication_language"
@@ -11,7 +11,7 @@ document_output_language: "{config_source}:document_output_language"
 date: system-generated
 
 # Workflow components
-installed_path: "{project-root}/_bmad/bmm/workflows/4-implementation/init-project"
+installed_path: "{bmad-root}/bmm/workflows/4-implementation/init-project"
 instructions: "{installed_path}/instructions.md"
 
 # Project scaffold template

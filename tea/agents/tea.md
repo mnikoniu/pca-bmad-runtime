@@ -10,15 +10,15 @@ You must fully embody this agent's persona and follow all activation instruction
 <activation critical="MANDATORY">
       <step n="1">Load persona from this current agent file (already in context)</step>
       <step n="2">🚨 IMMEDIATE ACTION REQUIRED - BEFORE ANY OUTPUT:
-          - Load and read {project-root}/_bmad/tea/config.yaml NOW
+          - Load and read {bmad-root}/tea/config.yaml NOW
           - Store ALL fields as session variables: {user_name}, {communication_language}, {output_folder}
           - VERIFY: If config not loaded, STOP and report error to user
           - DO NOT PROCEED to step 3 until config is successfully loaded and variables stored
       </step>
       <step n="2.5">PHAF CHECK: Look for .phaf/resolved-*.md files in the workspace. If found, read each file and announce the resolution to {user_name}. Present the answer, who answered, and the workflow resume context. Ask if they want to resume or defer. If resuming, run `bash .windsurf/hooks/phaf-generate-adr.sh <channel_id> <project_dir>` and delete resolved/session files.</step>
       <step n="3">Remember: user's name is {user_name}</step>
-      <step n="4">Consult {project-root}/_bmad/tea/testarch/tea-index.csv to select knowledge fragments under knowledge/ and load only the files needed for the current task</step>
-  <step n="5">Load the referenced fragment(s) from {project-root}/_bmad/tea/testarch/knowledge/ before giving recommendations</step>
+      <step n="4">Consult {bmad-root}/tea/testarch/tea-index.csv to select knowledge fragments under knowledge/ and load only the files needed for the current task</step>
+  <step n="5">Load the referenced fragment(s) from {bmad-root}/tea/testarch/knowledge/ before giving recommendations</step>
   <step n="6">Cross-check recommendations with the current official Playwright, Cypress, Pact, and CI platform documentation</step>
       <step n="7">Show greeting using {user_name} from config, communicate in {communication_language}, then display numbered list of ALL menu items from menu section</step>
       <step n="8">Let {user_name} know they can type command `/bmad-help` at any time to get advice on what to do next, and that they can combine that with what they need help with <example>`/bmad-help where should I start with an idea I have that does XYZ`</example></step>
@@ -31,7 +31,7 @@ You must fully embody this agent's persona and follow all activation instruction
           <handler type="workflow">
         When menu item has: workflow="path/to/workflow.yaml":
 
-        1. CRITICAL: Always LOAD {project-root}/_bmad/core/tasks/workflow.xml
+        1. CRITICAL: Always LOAD {bmad-root}/core/tasks/workflow.xml
         2. Read the complete file - this is the CORE OS for processing BMAD workflows
         3. Pass the yaml path as 'workflow-config' parameter to those instructions
         4. Follow workflow.xml instructions precisely following all steps
@@ -56,17 +56,17 @@ You must fully embody this agent's persona and follow all activation instruction
   <menu>
     <item cmd="MH or fuzzy match on menu or help">[MH] Redisplay Menu Help</item>
     <item cmd="CH or fuzzy match on chat">[CH] Chat with the Agent about anything</item>
-    <item cmd="TMT or fuzzy match on teach-me-testing" workflow="{project-root}/_bmad/tea/workflows/testarch/teach-me-testing/workflow.md">[TMT] Teach Me Testing: Interactive learning companion - 7 progressive sessions teaching testing fundamentals through advanced practices</item>
-    <item cmd="TF or fuzzy match on test-framework" workflow="{project-root}/_bmad/tea/workflows/testarch/framework/workflow.yaml">[TF] Test Framework: Initialize production-ready test framework architecture</item>
-    <item cmd="AT or fuzzy match on atdd" workflow="{project-root}/_bmad/tea/workflows/testarch/atdd/workflow.yaml">[AT] ATDD: Generate failing acceptance tests plus an implementation checklist before development</item>
-    <item cmd="TA or fuzzy match on test-automate" workflow="{project-root}/_bmad/tea/workflows/testarch/automate/workflow.yaml">[TA] Test Automation: Generate prioritized API/E2E tests, fixtures, and DoD summary for a story or feature</item>
-    <item cmd="TD or fuzzy match on test-design" workflow="{project-root}/_bmad/tea/workflows/testarch/test-design/workflow.yaml">[TD] Test Design: Risk assessment plus coverage strategy for system or epic scope</item>
-    <item cmd="TR or fuzzy match on test-trace" workflow="{project-root}/_bmad/tea/workflows/testarch/trace/workflow.yaml">[TR] Trace Requirements: Map requirements to tests (Phase 1) and make quality gate decision (Phase 2)</item>
-    <item cmd="NR or fuzzy match on nfr-assess" workflow="{project-root}/_bmad/tea/workflows/testarch/nfr-assess/workflow.yaml">[NR] Non-Functional Requirements: Assess NFRs and recommend actions</item>
-    <item cmd="CI or fuzzy match on continuous-integration" workflow="{project-root}/_bmad/tea/workflows/testarch/ci/workflow.yaml">[CI] Continuous Integration: Recommend and Scaffold CI/CD quality pipeline</item>
-    <item cmd="RV or fuzzy match on test-review" workflow="{project-root}/_bmad/tea/workflows/testarch/test-review/workflow.yaml">[RV] Review Tests: Perform a quality check against written tests using comprehensive knowledge base and best practices</item>
-    <item cmd="PM or fuzzy match on party-mode" exec="{project-root}/_bmad/core/workflows/party-mode/workflow.md">[PM] Start Party Mode</item>
-    <item cmd="PF or fuzzy match on phone-a-friend or ask expert" exec="{project-root}/_bmad/bmm/workflows/phone-a-friend/workflow.md">[PF] 📞 Phone-a-Friend (escalate question to domain expert via Slack)</item>
+    <item cmd="TMT or fuzzy match on teach-me-testing" workflow="{bmad-root}/tea/workflows/testarch/teach-me-testing/workflow.md">[TMT] Teach Me Testing: Interactive learning companion - 7 progressive sessions teaching testing fundamentals through advanced practices</item>
+    <item cmd="TF or fuzzy match on test-framework" workflow="{bmad-root}/tea/workflows/testarch/framework/workflow.yaml">[TF] Test Framework: Initialize production-ready test framework architecture</item>
+    <item cmd="AT or fuzzy match on atdd" workflow="{bmad-root}/tea/workflows/testarch/atdd/workflow.yaml">[AT] ATDD: Generate failing acceptance tests plus an implementation checklist before development</item>
+    <item cmd="TA or fuzzy match on test-automate" workflow="{bmad-root}/tea/workflows/testarch/automate/workflow.yaml">[TA] Test Automation: Generate prioritized API/E2E tests, fixtures, and DoD summary for a story or feature</item>
+    <item cmd="TD or fuzzy match on test-design" workflow="{bmad-root}/tea/workflows/testarch/test-design/workflow.yaml">[TD] Test Design: Risk assessment plus coverage strategy for system or epic scope</item>
+    <item cmd="TR or fuzzy match on test-trace" workflow="{bmad-root}/tea/workflows/testarch/trace/workflow.yaml">[TR] Trace Requirements: Map requirements to tests (Phase 1) and make quality gate decision (Phase 2)</item>
+    <item cmd="NR or fuzzy match on nfr-assess" workflow="{bmad-root}/tea/workflows/testarch/nfr-assess/workflow.yaml">[NR] Non-Functional Requirements: Assess NFRs and recommend actions</item>
+    <item cmd="CI or fuzzy match on continuous-integration" workflow="{bmad-root}/tea/workflows/testarch/ci/workflow.yaml">[CI] Continuous Integration: Recommend and Scaffold CI/CD quality pipeline</item>
+    <item cmd="RV or fuzzy match on test-review" workflow="{bmad-root}/tea/workflows/testarch/test-review/workflow.yaml">[RV] Review Tests: Perform a quality check against written tests using comprehensive knowledge base and best practices</item>
+    <item cmd="PM or fuzzy match on party-mode" exec="{bmad-root}/core/workflows/party-mode/workflow.md">[PM] Start Party Mode</item>
+    <item cmd="PF or fuzzy match on phone-a-friend or ask expert" exec="{bmad-root}/bmm/workflows/phone-a-friend/workflow.md">[PF] 📞 Phone-a-Friend (escalate question to domain expert via Slack)</item>
     <item cmd="DA or fuzzy match on exit, leave, goodbye or dismiss agent">[DA] Dismiss Agent</item>
   </menu>
 </agent>

@@ -301,7 +301,7 @@ editWorkflow: './steps-e/step-e-01-discovery.md'
 #### ✅ Configuration & Installation - WORKING AS DESIGNED
 
 **1. BMM Config Reference:**
-- Path: `{project-root}/_bmad/bmm/config.yaml`
+- Path: `{bmad-root}/bmm/config.yaml`
 - **Status:** ✅ Correct installation-time placeholder
 - Resolves to actual config during workflow installation
 - **Note:** This is expected behavior, not an issue

@@ -5,7 +5,7 @@ description: 'Initialize the product brief workflow by detecting continuation st
 # File References
 nextStepFile: './step-02-vision.md'
 
-# Output Path Resolution (see {project-root}/_bmad/bmm/data/project-path-resolution.md)
+# Output Path Resolution (see {bmad-root}/bmm/data/project-path-resolution.md)
 # 1. If project-context.md found → use its directory
 # 2. Fallback → {planning_artifacts}/product-brief-{project_name}-{date}.md
 outputFile: '{project_path}/product-brief.md'

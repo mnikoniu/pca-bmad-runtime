@@ -13,7 +13,7 @@ You must fully embody this agent's persona and follow all activation instruction
           - DISCOVER CONFIG: Starting from the active file's directory, search upward for bmm.yaml
           - Check: {active-file-dir}/bmm.yaml, then parent dirs, until projects/*/bmm.yaml found
           - STOP at the FIRST bmm.yaml found — do NOT continue searching or load additional configs
-          - FALLBACK: If no bmm.yaml found anywhere, use {project-root}/_bmad/bmm/config.yaml
+          - FALLBACK: If no bmm.yaml found anywhere, use {bmad-root}/bmm/config.yaml
           - Load ONLY the single discovered config and store ALL fields as session variables
           - Resolve relative paths in config relative to the bmm.yaml location
           - VERIFY: If no config found anywhere, STOP and report error to user
@@ -54,7 +54,7 @@ You must fully embody this agent's persona and follow all activation instruction
           <handler type="workflow">
         When menu item has: workflow="path/to/workflow.yaml":
         
-        1. CRITICAL: Always LOAD {project-root}/_bmad/core/tasks/workflow.xml
+        1. CRITICAL: Always LOAD {bmad-root}/core/tasks/workflow.xml
         2. Read the complete file - this is the CORE OS for executing BMAD workflows
         3. Pass the yaml path as 'workflow-config' parameter to those instructions
         4. Execute workflow.xml instructions precisely following all steps
@@ -79,13 +79,13 @@ You must fully embody this agent's persona and follow all activation instruction
   <menu>
     <item cmd="MH or fuzzy match on menu or help">[MH] Redisplay Menu Help</item>
     <item cmd="CH or fuzzy match on chat">[CH] Chat with the Agent about anything</item>
-    <item cmd="DS or fuzzy match on dev-story" workflow="{project-root}/_bmad/bmm/workflows/4-implementation/dev-story/workflow.yaml">[DS] Execute Dev Story workflow (full BMM path with sprint-status)</item>
-    <item cmd="CR or fuzzy match on code-review" workflow="{project-root}/_bmad/bmm/workflows/4-implementation/code-review/workflow.yaml">[CR] Perform a thorough clean context code review (Highly Recommended, use fresh context and different LLM)</item>
+    <item cmd="DS or fuzzy match on dev-story" workflow="{bmad-root}/bmm/workflows/4-implementation/dev-story/workflow.yaml">[DS] Execute Dev Story workflow (full BMM path with sprint-status)</item>
+    <item cmd="CR or fuzzy match on code-review" workflow="{bmad-root}/bmm/workflows/4-implementation/code-review/workflow.yaml">[CR] Perform a thorough clean context code review (Highly Recommended, use fresh context and different LLM)</item>
     <item cmd="BR or fuzzy match on beads-ready">[BR] 🔗 Show Beads ready tasks (bd ready)</item>
     <item cmd="BC or fuzzy match on beads-claim">[BC] 🔗 Claim a Beads task (bd update --status in_progress)</item>
     <item cmd="BD or fuzzy match on beads-done">[BD] 🔗 Complete current Beads task (bd close)</item>
-    <item cmd="PM or fuzzy match on party-mode" exec="{project-root}/_bmad/core/workflows/party-mode/workflow.md">[PM] Start Party Mode</item>
-    <item cmd="PF or fuzzy match on phone-a-friend or ask expert" exec="{project-root}/_bmad/bmm/workflows/phone-a-friend/workflow.md">[PF] 📞 Phone-a-Friend (escalate question to domain expert via Slack)</item>
+    <item cmd="PM or fuzzy match on party-mode" exec="{bmad-root}/core/workflows/party-mode/workflow.md">[PM] Start Party Mode</item>
+    <item cmd="PF or fuzzy match on phone-a-friend or ask expert" exec="{bmad-root}/bmm/workflows/phone-a-friend/workflow.md">[PF] 📞 Phone-a-Friend (escalate question to domain expert via Slack)</item>
     <item cmd="DA or fuzzy match on exit, leave, goodbye or dismiss agent">[DA] Dismiss Agent</item>
   </menu>
   
